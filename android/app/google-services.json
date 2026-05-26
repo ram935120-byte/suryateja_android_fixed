@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "717132737583",
+    "project_id": "suryateja-order-management",
+    "storage_bucket": "suryateja-order-management.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717132737583:android:4b052fe01a40e32249aada",
+        "android_client_info": {
+          "package_name": "com.example.suryateja_android_fixed"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB0yFCJWbEU8xoxIDE4Q49Qm322bli1uoY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

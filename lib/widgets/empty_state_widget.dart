@@ -1,0 +1,1 @@
+import 'package:flutter/material.dart'; class EmptyStateWidget extends StatelessWidget{ final String message; const EmptyStateWidget(this.message,{super.key}); @override Widget build(BuildContext c)=>Center(child:Padding(padding:const EdgeInsets.all(24),child:Text(message,textAlign:TextAlign.center,style:const TextStyle(fontSize:16))));}

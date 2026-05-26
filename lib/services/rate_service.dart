@@ -1,0 +1,1 @@
+import '../core/api_client.dart'; import '../models/rate_model.dart'; class RateService{ final api=ApiClient(); Future<List<RateModel>> getRates() async{final d=await api.get('/rates'); return ((d['rates']??[]) as List).map((e)=>RateModel.fromJson(Map<String,dynamic>.from(e))).toList();} Future<void> saveRates(Map<String,num> rates)=>api.put('/rates',{'rates':rates});}

@@ -1,0 +1,1 @@
+class AppRoutes { static const splash='/', role='/role', staffLogin='/staff-login', mediatorLogin='/mediator-login', mediatorRegister='/mediator-register', staffDashboard='/staff-dashboard', mediatorDashboard='/mediator-dashboard'; }
