@@ -54,20 +54,27 @@ class _BillUploadScreenState extends State<BillUploadScreen> {
     }
   }
 
-  Future<void> _pickFile() async {
-    const typeGroup = XTypeGroup(
-      label: 'Bill Files',
-      extensions: ['pdf', 'jpg', 'jpeg', 'png'],
-    );
+Future<void> _pickFile() async {
+  final file = await openFile();
 
-    final file = await openFile(
-      acceptedTypeGroups: [typeGroup],
-    );
+  if (file == null) return;
 
-    if (file != null) {
-      setState(() => selectedFile = file);
-    }
+  final name = file.name.toLowerCase();
+  final allowed = name.endsWith('.pdf') ||
+      name.endsWith('.jpg') ||
+      name.endsWith('.jpeg') ||
+      name.endsWith('.png');
+
+  if (!allowed) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Only PDF, JPG, JPEG, PNG files are allowed.')),
+    );
+    return;
   }
+
+  setState(() => selectedFile = file);
+}
 
   Future<void> _uploadBill() async {
     if (selectedMediator == null) {

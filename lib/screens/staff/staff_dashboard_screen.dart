@@ -15,6 +15,7 @@ import 'loading_sheet_screen.dart';
 import 'daily_sales_screen.dart';
 import 'rates_update_screen.dart';
 import 'bill_upload_screen.dart';
+import '../../services/notification_service.dart';
 
 class StaffDashboardScreen extends StatefulWidget {
   const StaffDashboardScreen({super.key});
@@ -79,6 +80,32 @@ class _StaffDashboardScreenState extends State<StaffDashboardScreen> {
                   .toList(),
             ),
             const SizedBox(height: 14),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: ElevatedButton.icon(
+                onPressed: () async {
+                  try {
+                    await NotificationService().enableForStaff();
+
+                    if (!context.mounted) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Notifications enabled successfully'),
+                      ),
+                    );
+                  } catch (e) {
+                    if (!context.mounted) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('$e')),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.notifications_active),
+                label: const Text('Enable Notifications'),
+              ),
+            ),
             ...[
               ['Notifications', Icons.notifications, () => open(const StaffNotificationsScreen())],
               ['Mediator Approvals', Icons.verified_user, () => open(const MediatorApprovalsScreen())],
